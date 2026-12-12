@@ -52,7 +52,7 @@
       "name": "Blood (bgrep) vs Kizu",
       "category": "Articles",
       "url": "https://zenn.dev/soyukke/articles/blood-lang-bgrep-vs-kizu-kgrep",
-      "image": "https://github.com/soyukke.png?size=128",
+      "image": "https://static.zenn.studio/images/icon.png",
       "description": "A Japanese walkthrough of Blood and bgrep that compares their design and measured performance with the author's own self-hosted language, Kizu."
     },
     {
