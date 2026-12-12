@@ -1,0 +1,57 @@
+{
+  "$schema": "./ignored.schema.json",
+  "repositories": [
+    {
+      "repository": "bahadryalcn/bykit",
+      "reason": "A Rust CLI whose benchmarks compare against Blood's tools."
+    },
+    {
+      "repository": "divaltor/.dotfiles",
+      "reason": "Dotfiles that install Blood's tools."
+    },
+    {
+      "repository": "jkindrix/aether",
+      "reason": "Written in jkindrix/blood, a different language that is also called Blood."
+    },
+    {
+      "repository": "jkindrix/blood",
+      "reason": "A different language that is also called Blood, started before Anomaly's Blood was announced."
+    },
+    {
+      "repository": "leviathofnoesia/skills",
+      "reason": "An agent skill that suggests installing bdu; not about Blood."
+    },
+    {
+      "repository": "nearbycoder/oil",
+      "reason": "A different language whose benchmarks compare against Blood."
+    },
+    {
+      "repository": "pfeilbr/brianpfeil.com",
+      "reason": "A personal site whose tech digest mentions Blood."
+    },
+    {
+      "repository": "ricky-yosh/ttrpg-gm-campaign-manager",
+      "reason": "Mentions Blood in its architecture notes; not built with Blood."
+    },
+    {
+      "repository": "rinti/ai-roundup",
+      "reason": "A news roundup that mentions Blood in passing."
+    },
+    {
+      "repository": "Soushi888/alternef-digital-garden",
+      "reason": "A personal notes site with a short page about Blood."
+    },
+    {
+      "repository": "soyukke/zenn",
+      "reason": "Its Blood article is listed by its zenn.dev URL; the rest of the repository is unrelated."
+    },
+    {
+      "repository": "vinodseshadri/vinodseshadri.github.io",
+      "reason": "A personal site that mentions Blood."
+    },
+    {
+      "repository": "youngjunning/youngjunning.com",
+      "reason": "A personal site that bookmarks blood-lang.org."
+    }
+  ]
+}

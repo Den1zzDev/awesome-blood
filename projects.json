@@ -1,0 +1,83 @@
+{
+  "$schema": "./projects.schema.json",
+  "projects": [
+    {
+      "name": "bawk",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://blood-lang.org/bawk",
+      "description": "A POSIX awk with SIMD field scanning and a built-in lazy DFA regex engine, benchmarked against mawk and gawk."
+    },
+    {
+      "name": "bdu",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://blood-lang.org/bdu",
+      "description": "A disk usage analyzer with an interactive streaming TUI and scriptable modes, including JSON and ncdu export, with totals that match du to the byte."
+    },
+    {
+      "name": "bfd",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://blood-lang.org/bfd",
+      "description": "A parallel, drop-in replacement for fd that honours .gitignore, .ignore and .fdignore and supports fd's file types, filters and exec."
+    },
+    {
+      "name": "bgrep",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://blood-lang.org/bgrep",
+      "description": "A drop-in ripgrep replacement with rg's flags and --json output, PCRE-style lookaround and backreferences, and built-in .gz and .zst search, with no C or PCRE2."
+    },
+    {
+      "name": "bjq",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://blood-lang.org/bjq",
+      "description": "A streaming jq with bindings, reduce and foreach, update operators, formatters and a pure-Blood regex engine, built for NDJSON."
+    },
+    {
+      "name": "Anomaly Homebrew tap",
+      "category": "Tooling",
+      "url": "https://github.com/anomalyco/homebrew-tap",
+      "description": "Homebrew formulae for each Blood tool, plus blood-tools to install all five at once: brew install anomalyco/tap/blood-tools."
+    },
+    {
+      "name": "ERipGrep",
+      "category": "Tooling",
+      "url": "https://github.com/RoiSoleil/eripgrep",
+      "description": "Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep."
+    },
+    {
+      "name": "Blood (bgrep) vs Kizu",
+      "category": "Articles",
+      "url": "https://zenn.dev/soyukke/articles/blood-lang-bgrep-vs-kizu-kgrep",
+      "image": "https://github.com/soyukke.png?size=128",
+      "description": "A Japanese walkthrough of Blood and bgrep that compares their design and measured performance with the author's own self-hosted language, Kizu."
+    },
+    {
+      "name": "Blood",
+      "category": "Resources",
+      "url": "https://github.com/anomalyco/blood",
+      "description": "The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced."
+    },
+    {
+      "name": "blood-lang.org",
+      "category": "Resources",
+      "url": "https://blood-lang.org/",
+      "description": "The Blood website: language overview, the five tools with their benchmarks and installers, and docs as they land."
+    },
+    {
+      "name": "Changelog",
+      "category": "Resources",
+      "url": "https://blood-lang.org/changelog",
+      "description": "Release notes and checksums for every Blood tool, also published as a JSON feed."
+    },
+    {
+      "name": "llms.txt",
+      "category": "Resources",
+      "url": "https://blood-lang.org/llms.txt",
+      "description": "Every public Blood page as Markdown for coding agents, with llms-full.txt combining them into one file."
+    }
+  ]
+}

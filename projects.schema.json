@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neiii/awesome-blood/blob/main/projects.schema.json",
+  "title": "Awesome Blood projects",
+  "description": "Schema for projects and resources listed by awesome-blood.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "projects"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    }
+  },
+  "$defs": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "category",
+        "url",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Programs",
+            "Libraries",
+            "Tooling",
+            "Articles",
+            "Resources"
+          ],
+          "description": "Programs are written in Blood; Libraries are Blood packages; Tooling supports writing or running Blood (editors, integrations, installers); Articles are posts, videos and talks; Resources are official docs and references."
+        },
+        "subcategory": {
+          "type": "string",
+          "enum": [
+            "Command Line",
+            "Developer Tools",
+            "Productivity",
+            "Media",
+            "Games",
+            "Demos & Examples"
+          ],
+          "description": "Optional grouping, for Programs only."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Optional image displayed alongside the project."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Canonical project URL. GitHub URLs are used to fetch stars and activity; blood-lang.org tool pages get their version from the site's changelog."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "category": {
+                  "const": "Programs"
+                }
+              },
+              "required": [
+                "category"
+              ]
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "subcategory"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
