@@ -1,6 +1,6 @@
 # Badge renderer
 
-Renders the plastic star badges (`assets/stars/`) and the bar chart sprite sheet (`assets/bars/`)
+Renders the plastic drop badges (`assets/drops/`) and the bar chart sprite sheet (`assets/bars/`)
 with Rune's rune-fx effects, headless. Run it only when the look changes; the README workflow
 assembles each project's chart from the committed sprites on a plain CPU.
 
@@ -8,8 +8,8 @@ assembles each project's chart from the committed sprites on a plain CPU.
 tools/badges/render.sh
 ```
 
-It clones Rune at the revision pinned in `render.sh`, applies `rune-fx-star.patch` (a five-point
-star in rune-fx's shape SDF, selected by a negative radius) and builds `main.rs` as a rune-fx
+It clones Rune at the revision pinned in `render.sh`, applies `rune-fx-shapes.patch` (Blood's
+drop and a five-point star in rune-fx's shape SDF, selected by negative radii) and builds `main.rs` as a rune-fx
 example. Needs Rust and a GPU: Metal on macOS, Vulkan or DX12 elsewhere.
 
 `main.rs`, `ui.rs`, `ui.wgsl` and `resolve.wgsl` are adapted from rune-fx's gallery example and,

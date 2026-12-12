@@ -1,22 +1,29 @@
 diff --git a/crates/rune-fx/src/pack.rs b/crates/rune-fx/src/pack.rs
-index adfdb046..91a83ffa 100644
+index adfdb04..3ec9cd8 100644
 --- a/crates/rune-fx/src/pack.rs
 +++ b/crates/rune-fx/src/pack.rs
-@@ -115,7 +115,8 @@ impl FxLayer {
+@@ -115,7 +115,15 @@ impl FxLayer {
          let r = s.rect;
          let mut i = InstRaw {
              rect: r.xywh(),
 -            shape: [s.radius.min(r.w * 0.5).min(r.h * 0.5).max(0.0), 1.0, self.opacity.min(1.0), 0.0],
-+            // A negative radius asks for a five-point star (its magnitude rounds the points), sent as shape.w < 0.
-+            shape: [s.radius.min(r.w * 0.5).min(r.h * 0.5).max(0.0), 1.0, self.opacity.min(1.0), if s.radius < 0.0 { s.radius - 1.0 } else { 0.0 }],
++            // A negative radius asks for a five-point star (its magnitude rounds the points), sent as
++            // shape.w < 0; -100 or below asks for a drop, point up, whose tip is rounded by
++            // -radius - 100 pt, sent as shape.w > 0.
++            shape: [
++                s.radius.min(r.w * 0.5).min(r.h * 0.5).max(0.0),
++                1.0,
++                self.opacity.min(1.0),
++                if s.radius <= -100.0 { -s.radius - 99.0 } else if s.radius < 0.0 { s.radius - 1.0 } else { 0.0 },
++            ],
              bounds: [0.0; 4],
              c0: [0.0; 4],
              c1: [0.0; 4],
 diff --git a/crates/rune-fx/src/shaders/common.wgsl b/crates/rune-fx/src/shaders/common.wgsl
-index 9730edff..bda49de0 100644
+index 9730edf..0959269 100644
 --- a/crates/rune-fx/src/shaders/common.wgsl
 +++ b/crates/rune-fx/src/shaders/common.wgsl
-@@ -216,6 +216,30 @@ fn fbm5(p0: vec2f, seed: u32) -> f32 {
+@@ -216,6 +216,46 @@ fn fbm5(p0: vec2f, seed: u32) -> f32 {
  fn ign(px: vec2f) -> f32 { return fract(52.9829189 * fract(dot(floor(px), vec2f(0.06711056, 0.00583715)))); }
  
  // ---------- shapes ----------
@@ -40,32 +47,50 @@ index 9730edff..bda49de0 100644
 +    let h = clamp(dot(p, ba) / dot(ba, ba), 0.0, r);
 +    return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y) - k;
 +}
++// A drop, point up, filling `half`: a round body joined to a tip rounded by `k` pt (Inigo
++// Quilez's uneven capsule).
++fn sd_drop(q: vec2f, half: vec2f, k: f32) -> f32 {
++    let r1 = min(half.x, half.y) - 0.5;
++    let r2 = clamp(k, 0.0, r1);
++    let h = max(2.0 * half.y - 1.0 - r1 - r2, 0.01);
++    // y up, the body's centre at the origin.
++    let p = vec2f(abs(q.x), -q.y - (-half.y + 0.5 + r1));
++    let b = (r1 - r2) / h;
++    let a = sqrt(max(1.0 - b * b, 0.0));
++    let kk = dot(p, vec2f(-b, a));
++    if (kk < 0.0) { return length(p) - r1; }
++    if (kk > a * h) { return length(p - vec2f(0.0, h)) - r2; }
++    return dot(p, vec2f(a, b)) - r1;
++}
 +fn sd_node(c: Ctx, q: vec2f) -> f32 {
++    if (c.drop >= 0.0) { return sd_drop(q, c.half, c.drop); }
 +    if (c.star >= 0.0) { return sd_star(q, c.half, c.star); }
 +    return sd_rrect(q, c.half, c.r);
 +}
  fn sd_rrect(q: vec2f, half: vec2f, r: f32) -> f32 {
      let rr = clamp(r, 0.0, min(half.x, half.y));
      let k = abs(q) - half + rr;
-@@ -263,6 +287,7 @@ struct Ctx {
+@@ -263,6 +303,8 @@ struct Ctx {
      seed: u32,
      variant: i32,
      reduced: bool,
 +    star: f32,     // < 0: the node's rounded rect; >= 0: a five-point star rounded by this many pt
++    drop: f32,     // >= 0: a drop whose tip is rounded by this many pt
  }
  fn ctx(i: Inst, px: vec2f) -> Ctx {
      var c: Ctx;
-@@ -273,7 +298,8 @@ fn ctx(i: Inst, px: vec2f) -> Ctx {
+@@ -273,7 +315,9 @@ fn ctx(i: Inst, px: vec2f) -> Ctx {
      c.q = (px - c.c * c.scale) / c.scale;
      c.r = i.shape.x;
      c.aa = 1.0 / c.scale;
 -    c.d = sd_rrect(c.q, c.half, c.r);
 +    c.star = select(-1.0, -i.shape.w - 1.0, i.shape.w < 0.0);
++    c.drop = select(-1.0, i.shape.w - 1.0, i.shape.w > 0.0);
 +    c.d = sd_node(c, c.q);
      c.t = i.t.x;
      c.seed = u32(i.t.y);
      c.variant = i32(i.t.z + 0.5);
-@@ -282,8 +308,8 @@ fn ctx(i: Inst, px: vec2f) -> Ctx {
+@@ -282,8 +326,8 @@ fn ctx(i: Inst, px: vec2f) -> Ctx {
  }
  fn sd_grad(c: Ctx) -> vec2f {
      let e = 0.35;

@@ -1,6 +1,6 @@
 //! Generates README.md and the activity charts from projects.json and current GitHub metadata.
 //!
-//! Each project gets a card: its icon, a plastic star badge for its tier, a bar chart of commits
+//! Each project gets a card: its icon, a plastic drop badge for its star tier, a bar chart of commits
 //! per day over the last 28 days and its latest release with how long ago it shipped (the
 //! workflow regenerates daily, so the age is at most a day stale). The badge art is rendered once by
 //! tools/badges; this only assembles charts from those sprites, so it needs no GPU.
@@ -38,8 +38,8 @@ const FEATURED_CATEGORY: &str = "Programs";
 
 const DAYS: usize = 28;
 const FEATURED: usize = 3;
-/// Star tiers, lowest first: (minimum stars, badge).
-const STAR_TIERS: [(u64, &str); 4] = [(0, "gunmetal"), (10, "rose"), (100, "silver"), (1000, "gold")];
+/// Star tiers, lowest first: (minimum stars, drop badge). The top tier's drop glows.
+const STAR_TIERS: [(u64, &str); 4] = [(0, "dried"), (10, "dark"), (100, "red"), (1000, "bright")];
 /// Bars: one per day, 4 pt wide on a 6 pt pitch, 6..32 pt tall on a log scale where 60 commits
 /// reach the top; a quiet day is the 4 pt stub. Heights round to the sprites' half-point steps.
 const BAR_PITCH_PT: f64 = 6.0;
@@ -334,7 +334,7 @@ fn age(time: DateTime<Utc>) -> String {
 }
 
 fn star_tier(stars: u64) -> &'static str {
-    STAR_TIERS.iter().rev().find(|(minimum, _)| stars >= *minimum).map_or("gunmetal", |(_, name)| name)
+    STAR_TIERS.iter().rev().find(|(minimum, _)| stars >= *minimum).map_or(STAR_TIERS[0].1, |(_, name)| name)
 }
 
 fn card(Card { project, meta, chart }: &Card, icon_size: u32) -> String {
@@ -346,7 +346,7 @@ fn card(Card { project, meta, chart }: &Card, icon_size: u32) -> String {
     // Paths inside the Blood repository share its stars, so they show only their own activity.
     if let (Some(stars), false) = (meta.stars, project.inside_blood_repository()) {
         let count = compact(stars);
-        lines.push(format!(r#"<img src="assets/stars/star-{}.png" height="32" align="middle" alt="{count} stars"> <b>{count}</b>"#, star_tier(stars)));
+        lines.push(format!(r#"<img src="assets/drops/drop-{}.png" height="44" align="middle" alt="{count} stars"> <b>{count}</b>"#, star_tier(stars)));
     }
     if let Some(chart) = chart {
         lines.push(format!(r#"<img src="{}" height="32" alt="Commits per day over the last {DAYS} days">"#, escape(chart)));
@@ -407,7 +407,7 @@ fn render_catalog(cards: &[Card]) -> String {
 
     let tiers: Vec<String> =
         STAR_TIERS.iter().map(|&(minimum, name)| if minimum == 0 { format!("{name} under {}", STAR_TIERS[1].0) } else { format!("{name} {}+", compact(minimum)) }).collect();
-    sections.push(format!("<sub>Stars: {}. Bars: commits per day over the last {DAYS} days, oldest on the left.</sub>", tiers.join(", ")));
+    sections.push(format!("<sub>Stars, by drop: {}. Bars: commits per day over the last {DAYS} days, oldest on the left; a droplet is a quiet day.</sub>", tiers.join(", ")));
     sections.join("\n\n")
 }
 

@@ -1,12 +1,13 @@
-//! Renders awesome-rune's plastic star badges and the bar chart sprite sheet, headless at 4x
+//! Renders awesome-blood's plastic drop badges and the bar chart sprite sheet, headless at 4x
 //! with transparent backgrounds. Run through `render.sh`, which builds this as a rune-fx example
-//! against a pinned Rune revision with the star shape patched in.
+//! against a pinned Rune revision with the drop shape patched in.
 //!
 //!   awesome-badges --out DIR
 //!
-//! Writes `stars/star-<tier>.png` (a 20 pt star over 12 pt of clear space, so `align="middle"`
-//! centres it on a line of text) and `bars/bars.png` + `bars/bars.json` (every bar the chart can
-//! draw, keyed by height in half points). Only the look lives here; CI assembles the charts.
+//! Writes `drops/drop-<tier>.png` (a 20 pt drop in a 44 pt tall image, placed so `align="middle"`
+//! centres it on a line of text, with room for the top tier's glow) and `bars/bars.png` +
+//! `bars/bars.json` (every bar the chart can draw, keyed by height in half points). Only the look
+//! lives here; CI assembles the charts.
 #![allow(dead_code)]
 
 mod ui;
@@ -327,32 +328,47 @@ impl Ctx {
 
 // ------------------------------------------------------------------ badges
 
-/// Star tiers, lowest first, each moulded in its own colour: gunmetal under 10 stars, rose gold
-/// from 10, silver from 100, gold from 1k.
-const TIERS: [(&str, u32); 4] = [("gunmetal", 0x5d6979), ("rose", 0xc0765d), ("silver", 0x98a3b1), ("gold", 0xd29a1c)];
-/// The star's box, and the clear space under it that centres it on text.
-const STAR: f32 = 20.0;
-const STAR_PAD: f32 = 12.0;
+/// Drop tiers, lowest first, deepening from dried to arterial red: under 10 stars, 10+, 100+ and
+/// 1k+, which also glows.
+const TIERS: [(&str, u32); 4] = [("dried", 0x6b3a42), ("dark", 0x8c1a2c), ("red", 0xc8182f), ("bright", 0xff2b47)];
+/// The drop's height, and its image: centred across, DROP_TOP from the top and DROP_TOP + 12 pt
+/// from the bottom (like the old star's 12 pt pad, so it sits on the count's cap height), with the
+/// rest clear for the top tier's glow.
+const DROP: f32 = 20.0;
+const DROP_TOP: f32 = 6.0;
+const DROP_IMAGE: (f32, f32) = (30.0, DROP + 2.0 * DROP_TOP + 12.0);
 
-/// Bars are 4 pt wide and 6..32 pt tall in half-point steps; a quiet day is a 4 pt stub.
+/// Bars are 4 pt wide and 6..32 pt tall in half-point steps, brightening as they grow; a quiet
+/// day is a 5.5 pt droplet.
 const BAR_W: f32 = 4.0;
 const BAR_MIN: f32 = 6.0;
 const BAR_MAX: f32 = 32.0;
-const STUB: f32 = 4.0;
-const BLOOD_RED: u32 = 0xdc1f3a;
+const STUB: f32 = 5.5;
+const BAR_LOW: u32 = 0x8c1a2c;
+const BAR_HIGH: u32 = 0xff2b47;
 
-fn plastic(color: u32, bevel: f32) -> PlasticParams {
-    PlasticParams { color: rgb(color), roughness: 0.12, dome: 0.3, bevel, ..PlasticParams::glossy() }
+/// Blood's mark: a drop, point up, `h` tall and centred on `cx`. The patched rune-fx reads a
+/// radius of -100 or below as a drop whose tip is rounded by -radius - 100 pt.
+fn drop_shape(cx: f32, y: f32, h: f32) -> Shape {
+    let w = h * 0.69;
+    Shape { rect: Rect::new(cx - w * 0.5, y, w, h), radius: -100.0 - h * 0.05 }
 }
 
-/// A five-point star filling a 20 pt box; the patched rune-fx reads a negative radius as a star
-/// whose points are rounded by its magnitude.
-fn star(x: f32, y: f32) -> Shape {
-    Shape { rect: Rect::new(x, y, STAR, STAR), radius: -0.5 }
+fn plastic(color: u32, dome: f32, bevel: f32) -> PlasticParams {
+    PlasticParams { color: rgb(color), roughness: 0.12, dome, bevel, angle: -0.5 }
+}
+
+fn mix_hex(a: u32, b: u32, t: f32) -> u32 {
+    let ch = |s: u32| {
+        let (x, y) = (((a >> s) & 0xff) as f32, ((b >> s) & 0xff) as f32);
+        ((x + (y - x) * t).round() as u32) << s
+    };
+    ch(16) | ch(8) | ch(0)
 }
 
 enum Job {
-    Star { x: f32, y: f32, tier: usize },
+    /// A drop badge whose image's top-left corner is (x, y).
+    Drop { x: f32, y: f32, tier: usize },
     Bar { x: f32, bottom: f32, h: f32 },
 }
 
@@ -364,8 +380,19 @@ fn scene(_name: &str, b: &mut B) {
     JOBS.with(|jobs| {
         for job in jobs.borrow().iter() {
             match *job {
-                Job::Star { x, y, tier } => b.fx(Fx::fill(PlasticParams { dome: 0.35, bevel: 3.0, ..plastic(TIERS[tier].1, 3.0) }).on(star(x, y))),
-                Job::Bar { x, bottom, h } => b.fx(Fx::fill(plastic(BLOOD_RED, 3.2)).on(Shape::rounded(x, bottom - h, BAR_W, h, BAR_W * 0.5))),
+                Job::Drop { x, y, tier } => {
+                    let shape = drop_shape(x + DROP_IMAGE.0 * 0.5, y + DROP_TOP, DROP);
+                    if tier == TIERS.len() - 1 {
+                        let glow = GlowParams { style: GlowStyle::Soft, color: rgb(TIERS[tier].1), radius: 3.0, intensity: 0.8, ..Default::default() };
+                        b.fx(Fx::glow(glow).on(shape));
+                    }
+                    b.fx(Fx::fill(plastic(TIERS[tier].1, 0.4, DROP * 0.16)).on(shape));
+                }
+                Job::Bar { x, bottom, h } if h == STUB => b.fx(Fx::fill(plastic(BAR_LOW, 0.4, 1.2)).on(drop_shape(x + BAR_W * 0.5, bottom - h, h))),
+                Job::Bar { x, bottom, h } => {
+                    let color = mix_hex(BAR_LOW, BAR_HIGH, (h - BAR_MIN) / (BAR_MAX - BAR_MIN));
+                    b.fx(Fx::fill(plastic(color, 0.3, 3.2)).on(Shape::rounded(x, bottom - h, BAR_W, h, BAR_W * 0.5)));
+                }
             }
         }
     });
@@ -386,15 +413,16 @@ fn crop(px: &[u8], x: f32, y: f32, w: f32, h: f32) -> (u32, u32, Vec<u8>) {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let out = args.iter().position(|a| a == "--out").and_then(|i| args.get(i + 1)).map_or_else(|| PathBuf::from("assets"), PathBuf::from);
-    std::fs::create_dir_all(out.join("stars")).unwrap();
+    std::fs::create_dir_all(out.join("drops")).unwrap();
     std::fs::create_dir_all(out.join("bars")).unwrap();
     let mut ctx = Ctx::new((W * S) as u32, (H * S) as u32);
 
-    // Stars along the top row, bar sprites in rows below, each in its own whole-point cell.
+    // Drops along the top row, bar sprites in rows below, each in its own whole-point cell.
     let heights: Vec<f32> = std::iter::once(STUB).chain((0..).map(|i| BAR_MIN + 0.5 * i as f32).take_while(|&h| h <= BAR_MAX)).collect();
     let per_row = 64;
-    let mut jobs: Vec<Job> = (0..TIERS.len()).map(|tier| Job::Star { x: 8.0 + tier as f32 * 32.0, y: 8.0, tier }).collect();
-    let cell = |i: usize| (8.0 + (i % per_row) as f32 * 8.0, 48.0 + (i / per_row) as f32 * 40.0 + BAR_MAX);
+    let drop_x = |tier: usize| 8.0 + tier as f32 * 48.0;
+    let mut jobs: Vec<Job> = (0..TIERS.len()).map(|tier| Job::Drop { x: drop_x(tier), y: 8.0, tier }).collect();
+    let cell = |i: usize| (8.0 + (i % per_row) as f32 * 8.0, 72.0 + (i / per_row) as f32 * 40.0 + BAR_MAX);
     for (i, &h) in heights.iter().enumerate() {
         let (x, bottom) = cell(i);
         jobs.push(Job::Bar { x, bottom, h });
@@ -403,8 +431,8 @@ fn main() {
     let px = ctx.render("badges", 0.0, false);
 
     for (tier, (name, _)) in TIERS.iter().enumerate() {
-        let (w, h, c) = crop(&px, 8.0 + tier as f32 * 32.0, 8.0, STAR, STAR + STAR_PAD);
-        write_png(&out.join(format!("stars/star-{name}.png")), w, h, &c).unwrap();
+        let (w, h, c) = crop(&px, drop_x(tier), 8.0, DROP_IMAGE.0, DROP_IMAGE.1);
+        write_png(&out.join(format!("drops/drop-{name}.png")), w, h, &c).unwrap();
     }
 
     // Pack the bars side by side, bottoms aligned, and index them by height in half points.
@@ -429,5 +457,5 @@ fn main() {
         format!("{{\n  \"scale\": {S},\n  \"bar_width_pt\": {BAR_W},\n  \"sprites\": {{\n{}\n  }}\n}}\n", index.join(",\n")),
     )
     .unwrap();
-    eprintln!("wrote {} stars and {} bars to {}", TIERS.len(), heights.len(), out.display());
+    eprintln!("wrote {} drops and {} bars to {}", TIERS.len(), heights.len(), out.display());
 }

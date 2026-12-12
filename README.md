@@ -61,15 +61,15 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/homebrew-tap"><img src="https://github.com/anomalyco.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/homebrew-tap"><b>Anomaly Homebrew tap</b></a><br>
-<img src="assets/stars/star-rose.png" height="32" align="middle" alt="15 stars"> <b>15</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=6c16ab492d1d" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="assets/drops/drop-dark.png" height="44" align="middle" alt="15 stars"> <b>15</b><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=c6ad856677c8" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Homebrew formulae for each Blood tool, plus blood-tools to install all five at once: brew install anomalyco/tap/blood-tools.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/RoiSoleil/eripgrep"><img src="https://github.com/RoiSoleil.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/RoiSoleil/eripgrep"><b>ERipGrep</b></a><br>
-<img src="assets/stars/star-gunmetal.png" height="32" align="middle" alt="3 stars"> <b>3</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/eripgrep.png?v=79426eb49333" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="3 stars"> <b>3</b><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/eripgrep.png?v=8f32e79e8d28" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep.</sub>
 </td>
 </tr>
@@ -94,8 +94,8 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/blood"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/blood"><b>Blood</b></a><br>
-<img src="assets/stars/star-rose.png" height="32" align="middle" alt="59 stars"> <b>59</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=edcaed3323cc" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="assets/drops/drop-red.png" height="44" align="middle" alt="101 stars"> <b>101</b><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced.</sub>
 </td>
 <td align="center" valign="top" width="33%">
@@ -118,7 +118,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 </tr>
 </table>
 
-<sub>Stars: gunmetal under 10, rose 10+, silver 100+, gold 1k+. Bars: commits per day over the last 28 days, oldest on the left.</sub>
+<sub>Stars, by drop: dried under 10, dark 10+, red 100+, bright 1k+. Bars: commits per day over the last 28 days, oldest on the left; a droplet is a quiet day.</sub>
 
 ## Contributing
 
