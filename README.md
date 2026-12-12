@@ -80,7 +80,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <table>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://zenn.dev/soyukke/articles/blood-lang-bgrep-vs-kizu-kgrep"><img src="https://github.com/soyukke.png?size=128" width="56" height="56" alt=""></a><br>
+<a href="https://zenn.dev/soyukke/articles/blood-lang-bgrep-vs-kizu-kgrep"><img src="https://static.zenn.studio/images/icon.png" width="56" height="56" alt=""></a><br>
 <a href="https://zenn.dev/soyukke/articles/blood-lang-bgrep-vs-kizu-kgrep"><b>Blood (bgrep) vs Kizu</b></a><br>
 <sub>A Japanese walkthrough of Blood and bgrep that compares their design and measured performance with the author&#x27;s own self-hosted language, Kizu.</sub>
 </td>
@@ -94,7 +94,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/blood"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/blood"><b>Blood</b></a><br>
-<img src="assets/drops/drop-red.png" height="44" align="middle" alt="129 stars"> <b>129</b><br>
+<img src="assets/drops/drop-red.png" height="44" align="middle" alt="141 stars"> <b>141</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced.</sub>
 </td>
