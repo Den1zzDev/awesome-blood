@@ -94,7 +94,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/blood"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/blood"><b>Blood</b></a><br>
-<img src="assets/drops/drop-red.png" height="44" align="middle" alt="101 stars"> <b>101</b><br>
+<img src="assets/drops/drop-red.png" height="44" align="middle" alt="129 stars"> <b>129</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced.</sub>
 </td>
