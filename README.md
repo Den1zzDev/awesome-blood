@@ -62,7 +62,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <a href="https://github.com/anomalyco/homebrew-tap"><img src="https://github.com/anomalyco.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/homebrew-tap"><b>Anomaly Homebrew tap</b></a><br>
 <img src="assets/drops/drop-dark.png" height="44" align="middle" alt="15 stars"> <b>15</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=42062bcb9402" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=b814342da29c" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Homebrew formulae for each Blood tool, plus blood-tools to install all five at once: brew install anomalyco/tap/blood-tools.</sub>
 </td>
 <td align="center" valign="top" width="33%">
@@ -94,7 +94,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/blood"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/blood"><b>Blood</b></a><br>
-<img src="assets/drops/drop-bright.png" height="44" align="middle" alt="2.1k stars"> <b>2.1k</b><br>
+<img src="assets/drops/drop-bright.png" height="44" align="middle" alt="2.2k stars"> <b>2.2k</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=e8bd49d0fefa" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced.</sub>
 </td>
