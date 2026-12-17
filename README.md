@@ -22,19 +22,19 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://blood-lang.org/bawk"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://blood-lang.org/bawk"><b>bawk</b></a><br>
-<sub><code>v0.1.1</code> 5d ago</sub><br>
+<sub><code>v0.1.1</code> 6d ago</sub><br>
 <sub>A POSIX awk with SIMD field scanning and a built-in lazy DFA regex engine, benchmarked against mawk and gawk.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://blood-lang.org/bdu"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://blood-lang.org/bdu"><b>bdu</b></a><br>
-<sub><code>v0.1.1</code> 5d ago</sub><br>
+<sub><code>v0.1.1</code> 6d ago</sub><br>
 <sub>A disk usage analyzer with an interactive streaming TUI and scriptable modes, including JSON and ncdu export, with totals that match du to the byte.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://blood-lang.org/bfd"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://blood-lang.org/bfd"><b>bfd</b></a><br>
-<sub><code>v0.1.2</code> 5d ago</sub><br>
+<sub><code>v0.1.2</code> 6d ago</sub><br>
 <sub>A parallel, drop-in replacement for fd that honours .gitignore, .ignore and .fdignore and supports fd&#x27;s file types, filters and exec.</sub>
 </td>
 </tr>
@@ -42,13 +42,13 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://blood-lang.org/bgrep"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://blood-lang.org/bgrep"><b>bgrep</b></a><br>
-<sub><code>v0.1.7</code> 5d ago</sub><br>
+<sub><code>v0.1.7</code> 6d ago</sub><br>
 <sub>A drop-in ripgrep replacement with rg&#x27;s flags and --json output, PCRE-style lookaround and backreferences, and built-in .gz and .zst search, with no C or PCRE2.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://blood-lang.org/bjq"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://blood-lang.org/bjq"><b>bjq</b></a><br>
-<sub><code>v0.1.1</code> 5d ago</sub><br>
+<sub><code>v0.1.1</code> 6d ago</sub><br>
 <sub>A streaming jq with bindings, reduce and foreach, update operators, formatters and a pure-Blood regex engine, built for NDJSON.</sub>
 </td>
 </tr>
@@ -62,14 +62,14 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <a href="https://github.com/anomalyco/homebrew-tap"><img src="https://github.com/anomalyco.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/homebrew-tap"><b>Anomaly Homebrew tap</b></a><br>
 <img src="assets/drops/drop-dark.png" height="44" align="middle" alt="15 stars"> <b>15</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=b814342da29c" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/anomaly-homebrew-tap.png?v=c9b7e8abdb7d" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Homebrew formulae for each Blood tool, plus blood-tools to install all five at once: brew install anomalyco/tap/blood-tools.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/RoiSoleil/eripgrep"><img src="https://github.com/RoiSoleil.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/RoiSoleil/eripgrep"><b>ERipGrep</b></a><br>
 <img src="assets/drops/drop-dried.png" height="44" align="middle" alt="3 stars"> <b>3</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/eripgrep.png?v=c667085210c1" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/eripgrep.png?v=989cc499d7f0" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep.</sub>
 </td>
 </tr>
@@ -94,8 +94,8 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/anomalyco/blood"><img src="assets/blood-mark.svg" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/anomalyco/blood"><b>Blood</b></a><br>
-<img src="assets/drops/drop-bright.png" height="44" align="middle" alt="2.2k stars"> <b>2.2k</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=e8bd49d0fefa" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="assets/drops/drop-bright.png" height="44" align="middle" alt="2.3k stars"> <b>2.3k</b><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood.png?v=6e031a1f978c" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced.</sub>
 </td>
 <td align="center" valign="top" width="33%">
