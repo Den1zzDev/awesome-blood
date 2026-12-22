@@ -2,8 +2,20 @@
   "$schema": "./ignored.schema.json",
   "repositories": [
     {
+      "repository": "acoyfellow/spore",
+      "reason": "Not written in Blood; includes a two-file Blood example."
+    },
+    {
+      "repository": "anomalyco/baku",
+      "reason": "A Rust app; Blood is only used for a small set of bindings."
+    },
+    {
       "repository": "anomalyco/hex",
       "reason": "A Rust dictation app; Blood is only used for a site script."
+    },
+    {
+      "repository": "autotelic/tweed",
+      "reason": "A TypeScript extension; its Blood code is a small part of the project."
     },
     {
       "repository": "bahadryalcn/bykit",
@@ -64,6 +76,10 @@
     {
       "repository": "ngmisl/awesome-blood",
       "reason": "Another list of Blood projects."
+    },
+    {
+      "repository": "OneNoted/blood-transfusions-boogaloo",
+      "reason": "A research benchmark built from Blood projects that are listed individually."
     },
     {
       "repository": "pfeilbr/brianpfeil.com",

@@ -58,11 +58,46 @@
       "description": "An encrypted local vault for development keys that you and your coding agents can look up or inject into commands."
     },
     {
+      "name": "Lantern",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/OneNoted/blood-lantern",
+      "description": "A local full-text search engine for source trees, manuals and archives, with saved indexes."
+    },
+    {
+      "name": "mrkdwn",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/Mvrxel/bloody-mrkdwn",
+      "description": "A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example."
+    },
+    {
       "name": "muninn-vault-lint",
       "category": "Programs",
       "subcategory": "Command Line",
       "url": "https://github.com/raythurman2386/muninn-vault-lint",
       "description": "Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links."
+    },
+    {
+      "name": "Quarry",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/OneNoted/blood-quarry",
+      "description": "A small relational database that runs SQL queries over CSV files."
+    },
+    {
+      "name": "sennctl",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/binoverfl0w/sennctl",
+      "description": "An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices."
+    },
+    {
+      "name": "Atoll",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-atoll",
+      "description": "Builds, inspects and checks FAT disk images in regular files."
     },
     {
       "name": "blood-jmeter",
@@ -93,11 +128,60 @@
       "description": "A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange."
     },
     {
+      "name": "Farad",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-farad",
+      "description": "A circuit simulator for exploring small analog designs described in text files."
+    },
+    {
+      "name": "Hearth",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-hearth",
+      "description": "A WebAssembly workbench that traces exported values to the instructions and file offsets that produced them."
+    },
+    {
       "name": "ichor",
       "category": "Programs",
       "subcategory": "Developer Tools",
       "url": "https://github.com/terror/ichor",
       "description": "A JavaScript engine in pure Blood."
+    },
+    {
+      "name": "Kestrel",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-kestrel",
+      "description": "Tools for assembling, linking and testing small RISC-V firmware images."
+    },
+    {
+      "name": "Lode",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-lode",
+      "description": "An offline reader for Git history and object files."
+    },
+    {
+      "name": "Ridgeline",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-ridgeline",
+      "description": "A terrain workbench for elevation grids, with catchments, contours, routes and lines of sight."
+    },
+    {
+      "name": "Rivet",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-rivet",
+      "description": "A parametric solid modeler for parts, assemblies and technical drawings, with STL export."
+    },
+    {
+      "name": "Shuttle",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-shuttle",
+      "description": "A grammar toolkit that generates standalone Blood parsers and helps debug LR conflicts."
     },
     {
       "name": "Thermite",
@@ -121,6 +205,13 @@
       "description": "Anomaly's local-first email client for the desktop and browser, with an MCP server."
     },
     {
+      "name": "Daybook",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/OneNoted/blood-daybook",
+      "description": "A local calendar planner that combines iCalendar schedules and finds meeting times across time zones."
+    },
+    {
       "name": "Folio",
       "category": "Programs",
       "subcategory": "Productivity",
@@ -135,11 +226,25 @@
       "description": "A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go."
     },
     {
+      "name": "Nightjar",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/OneNoted/blood-nightjar",
+      "description": "A public transport journey planner that runs locally on GTFS timetables."
+    },
+    {
       "name": "PipeDown",
       "category": "Programs",
       "subcategory": "Productivity",
       "url": "https://github.com/saeedvaziry/pipedown",
       "description": "A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app."
+    },
+    {
+      "name": "senn-waybar",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/binoverfl0w/senn-waybar",
+      "description": "An unofficial Waybar module for Sennheiser MOMENTUM 5 headphones, with battery level and a control popup."
     },
     {
       "name": "Vixen",
@@ -156,6 +261,13 @@
       "description": "An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU."
     },
     {
+      "name": "Galley",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/OneNoted/blood-galley",
+      "description": "A typesetting engine that turns manuscripts into paginated, searchable PDFs."
+    },
+    {
       "name": "Groove",
       "category": "Programs",
       "subcategory": "Media",
@@ -163,11 +275,32 @@
       "description": "A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples."
     },
     {
+      "name": "Optic",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/OneNoted/blood-optic",
+      "description": "A raster engine and image compositor driven by a text scene language."
+    },
+    {
       "name": "Rebound",
       "category": "Programs",
       "subcategory": "Media",
       "url": "https://github.com/kkondaurov/rebound",
       "description": "A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side."
+    },
+    {
+      "name": "Soundloom",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/OneNoted/blood-soundloom",
+      "description": "A text score sequencer and synthesizer that renders music to audio."
+    },
+    {
+      "name": "Apogee",
+      "category": "Programs",
+      "subcategory": "Games",
+      "url": "https://github.com/OneNoted/blood-apogee",
+      "description": "A 3D mountain flight game about flying a mail courier, exported as a single offline HTML file."
     },
     {
       "name": "bloodbender",
@@ -184,11 +317,25 @@
       "description": "A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply."
     },
     {
+      "name": "Cartograph",
+      "category": "Programs",
+      "subcategory": "Games",
+      "url": "https://github.com/OneNoted/blood-cartograph",
+      "description": "A single-player sailing and trading game set in a deterministic island world, playable offline in the browser."
+    },
+    {
       "name": "Marrow",
       "category": "Programs",
       "subcategory": "Games",
       "url": "https://github.com/Hona/marrow",
       "description": "A standalone Minecraft mod loader that attaches to unmodified vanilla Minecraft, with sandboxed mods and no Forge or Fabric."
+    },
+    {
+      "name": "Firefly",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/OneNoted/blood-firefly",
+      "description": "A headless 16-bit computer with 4,096 words of RAM that you can step one instruction at a time."
     },
     {
       "name": "First Blood",
@@ -217,6 +364,13 @@
       "subcategory": "Demos & Examples",
       "url": "https://github.com/artisan-build/php-blood",
       "description": "An experiment in reproducing PHP 8.5's value model and shared references, able to run a small subset of PHP."
+    },
+    {
+      "name": "Spruce",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/OneNoted/blood-spruce",
+      "description": "A scripting language with a bytecode compiler, stack machine and diagnostics."
     },
     {
       "name": "Bento for Blood",
@@ -249,6 +403,12 @@
       "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
     },
     {
+      "name": "BloodRDP",
+      "category": "Libraries",
+      "url": "https://github.com/orkuhh/bloodrdp",
+      "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
+    },
+    {
       "name": "gdblood",
       "category": "Libraries",
       "url": "https://github.com/Den1zzDev/gdblood",
@@ -259,6 +419,18 @@
       "category": "Libraries",
       "url": "https://github.com/postshiba/postshiba-blood",
       "description": "An experimental client for the PostShiba email API, with stubs for testing sends offline."
+    },
+    {
+      "name": "PsychoScript",
+      "category": "Libraries",
+      "url": "https://github.com/anomalyco/psychoscript/tree/HEAD/blood",
+      "description": "The pure-Blood version of Anomaly's confined, resumable JavaScript interpreter, with a CLI and C library."
+    },
+    {
+      "name": "Strata",
+      "category": "Libraries",
+      "url": "https://github.com/OneNoted/blood-strata",
+      "description": "A power-cut tolerant NOR flash journal for sensor readings, with a small file store."
     },
     {
       "name": "temporal-blood",
@@ -295,6 +467,12 @@
       "category": "Tooling",
       "url": "https://github.com/itsethandev/blood-flake",
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
+    },
+    {
+      "name": "BloodC",
+      "category": "Tooling",
+      "url": "https://github.com/0xZKnw/bloodc",
+      "description": "An unofficial, experimental Blood compiler written in Rust, for native code and WebAssembly. Documented in French."
     },
     {
       "name": "Editor support",
