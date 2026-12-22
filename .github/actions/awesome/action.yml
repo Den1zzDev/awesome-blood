@@ -9,7 +9,7 @@ runs:
   steps:
     - name: Restore the prebuilt binary
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: target/release/awesome
         key: awesome-${{ runner.os }}-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'src/**') }}

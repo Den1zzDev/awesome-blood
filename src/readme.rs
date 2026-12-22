@@ -351,7 +351,7 @@ fn card(Card { project, meta, chart }: &Card, icon_size: u32) -> String {
     // Paths inside the Blood repository share its stars, so they show only their own activity.
     if let (Some(stars), false) = (meta.stars, project.inside_blood_repository()) {
         let count = compact(stars);
-        lines.push(format!(r#"<img src="assets/drops/drop-{}.png" height="44" align="middle" alt="{count} stars"> <b>{count}</b>"#, star_tier(stars)));
+        lines.push(format!(r#"<img src="assets/drops/drop-{}.png" height="44" align="middle" alt="{count} {}"> <b>{count}</b>"#, star_tier(stars), if stars == 1 { "star" } else { "stars" }));
     }
     if let Some(chart) = chart {
         lines.push(format!(r#"<img src="{}" height="32" alt="Commits per day over the last {DAYS} days">"#, escape(chart)));

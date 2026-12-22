@@ -194,8 +194,16 @@ fn search_signal(github: &GitHub, pacer: &Pacer, signal: &Signal, found: &mut Fo
 fn search(github: &GitHub) -> (Found, Vec<&'static str>) {
     let pacer = Pacer { last: Cell::new(None) };
     let mut found = Found::new();
-    let mut failed = vec![];
+    let mut retry = vec![];
     for signal in SIGNALS {
+        if let Err(error) = search_signal(github, &pacer, signal, &mut found) {
+            eprintln!("Search failed for {}: {error:#}; trying again after the others.", signal.label);
+            retry.push(signal);
+        }
+    }
+    // A rate limit that outlasts one signal's attempts has often lifted by the time the rest finish.
+    let mut failed = vec![];
+    for signal in retry {
         if let Err(error) = search_signal(github, &pacer, signal, &mut found) {
             // Shown as an annotation on the workflow run.
             eprintln!("::warning::Search failed for {}: {error:#}", signal.label);
