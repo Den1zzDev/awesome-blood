@@ -22,7 +22,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/nicolasLuduena/envbro"><img src="https://github.com/nicolasLuduena.png?size=128" width="96" height="96" alt=""></a><br>
 <a href="https://github.com/nicolasLuduena/envbro"><b>envbro</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/envbro.png?v=da52d0440e4a" height="32" alt="Commits per day over the last 28 days"><br>
 <sub><code>v0.3.0</code> today</sub><br>
 <sub>An encrypted local vault for development keys that you and your coding agents can look up or inject into commands.</sub>
@@ -30,14 +30,14 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/Mvrxel/bloody-mrkdwn"><img src="https://github.com/Mvrxel.png?size=128" width="96" height="96" alt=""></a><br>
 <a href="https://github.com/Mvrxel/bloody-mrkdwn"><b>mrkdwn</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/mrkdwn.png?v=619ff6844601" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example.</sub>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/luiscleto/bloodbender"><img src="https://github.com/luiscleto.png?size=128" width="96" height="96" alt=""></a><br>
 <a href="https://github.com/luiscleto/bloodbender"><b>bloodbender</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/bloodbender.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Minesweeper with a no-guess assist, interface included. Playable in the browser at cleto.dev/bloodbender.</sub>
 </td>
@@ -104,7 +104,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/nicolasLuduena/envbro"><img src="https://github.com/nicolasLuduena.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/nicolasLuduena/envbro"><b>envbro</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/envbro.png?v=da52d0440e4a" height="32" alt="Commits per day over the last 28 days"><br>
 <sub><code>v0.3.0</code> today</sub><br>
 <sub>An encrypted local vault for development keys that you and your coding agents can look up or inject into commands.</sub>
@@ -122,7 +122,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/Mvrxel/bloody-mrkdwn"><img src="https://github.com/Mvrxel.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/Mvrxel/bloody-mrkdwn"><b>mrkdwn</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/mrkdwn.png?v=619ff6844601" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example.</sub>
 </td>
@@ -352,7 +352,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <a href="https://github.com/adonm/vixen"><img src="https://github.com/adonm.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/adonm/vixen"><b>Vixen</b></a><br>
 <img src="assets/drops/drop-dried.png" height="44" align="middle" alt="0 stars"> <b>0</b><br>
-<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/vixen.png?v=e49fda984821" height="32" alt="Commits per day over the last 28 days"><br>
+<img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/vixen.png?v=496940f6dc82" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>An experimental web browser for reading, with its own HTML, CSS and JavaScript engines.</sub>
 </td>
 </tr>
@@ -428,7 +428,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/luiscleto/bloodbender"><img src="https://github.com/luiscleto.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/luiscleto/bloodbender"><b>bloodbender</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/bloodbender.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Minesweeper with a no-guess assist, interface included. Playable in the browser at cleto.dev/bloodbender.</sub>
 </td>
@@ -452,7 +452,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/Hona/marrow"><img src="https://github.com/Hona.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/Hona/marrow"><b>Marrow</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/marrow.png?v=e13220d6803f" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>A standalone Minecraft mod loader that attaches to unmodified vanilla Minecraft, with sandboxed mods and no Forge or Fabric.</sub>
 </td>
@@ -474,7 +474,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/southpolesteve/first-blood"><img src="https://github.com/southpolesteve.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/southpolesteve/first-blood"><b>First Blood</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/first-blood.png?v=e80f1ebe85cc" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>A small example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo.</sub>
 </td>
@@ -498,7 +498,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/artisan-build/php-blood"><img src="https://github.com/artisan-build.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/artisan-build/php-blood"><b>php-blood</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/php-blood.png?v=694e2c7a279d" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>An experiment in reproducing PHP 8.5&#x27;s value model and shared references, able to run a small subset of PHP.</sub>
 </td>
@@ -566,7 +566,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/Den1zzDev/gdblood"><img src="https://github.com/Den1zzDev.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/Den1zzDev/gdblood"><b>gdblood</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/gdblood.png?v=bc3eb8c7a0fd" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8.</sub>
 </td>
@@ -641,7 +641,7 @@ A curated list of apps, libraries, tools, games and articles for the [Blood prog
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/itsethandev/blood-flake"><img src="https://github.com/itsethandev.png?size=128" width="56" height="56" alt=""></a><br>
 <a href="https://github.com/itsethandev/blood-flake"><b>blood-flake</b></a><br>
-<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 stars"> <b>1</b><br>
+<img src="assets/drops/drop-dried.png" height="44" align="middle" alt="1 star"> <b>1</b><br>
 <img src="https://raw.githubusercontent.com/neiii/awesome-blood/assets/charts/blood-flake.png?v=17c24eaaf1d6" height="32" alt="Commits per day over the last 28 days"><br>
 <sub>A Nix flake for the Blood compiler and standard library on x86-64 Linux.</sub>
 </td>
