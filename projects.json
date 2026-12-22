@@ -37,6 +37,19 @@
       "description": "A streaming jq with bindings, reduce and foreach, update operators, formatters and a pure-Blood regex engine, built for NDJSON."
     },
     {
+      "name": "muninn-vault-lint",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/raythurman2386/muninn-vault-lint",
+      "description": "Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links."
+    },
+    {
+      "name": "wikilink",
+      "category": "Libraries",
+      "url": "https://github.com/raythurman2386/blood-wikilink",
+      "description": "Obsidian-style wikilink, heading and block-reference parsing for Markdown in pure Blood, with byte-offset spans, completion queries, parity fixtures and shrinking property tests."
+    },
+    {
       "name": "Anomaly Homebrew tap",
       "category": "Tooling",
       "url": "https://github.com/anomalyco/homebrew-tap",
