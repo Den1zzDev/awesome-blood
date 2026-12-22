@@ -2,12 +2,32 @@
   "$schema": "./ignored.schema.json",
   "repositories": [
     {
+      "repository": "anomalyco/hex",
+      "reason": "A Rust dictation app; Blood is only used for a site script."
+    },
+    {
       "repository": "bahadryalcn/bykit",
       "reason": "A Rust CLI whose benchmarks compare against Blood's tools."
     },
     {
       "repository": "divaltor/.dotfiles",
       "reason": "Dotfiles that install Blood's tools."
+    },
+    {
+      "repository": "eeeebbbbrrrr/pgood",
+      "reason": "PostgreSQL extensions in Blood; still being planned, with no code to run yet."
+    },
+    {
+      "repository": "em4go/erex",
+      "reason": "A fork of Hex, a Rust app."
+    },
+    {
+      "repository": "heisantosh/hex",
+      "reason": "A fork of Hex, a Rust app."
+    },
+    {
+      "repository": "Heliodex/bloodtest",
+      "reason": "A test repository."
     },
     {
       "repository": "jkindrix/aether",
@@ -18,16 +38,44 @@
       "reason": "A different language that is also called Blood, started before Anomaly's Blood was announced."
     },
     {
+      "repository": "jonpage0/red-letter",
+      "reason": "Uses the phrase \"written in blood\"; not about the language."
+    },
+    {
       "repository": "leviathofnoesia/skills",
       "reason": "An agent skill that suggests installing bdu; not about Blood."
+    },
+    {
+      "repository": "luxus/bargain_poe2",
+      "reason": "A Rust app with a small Blood helper."
+    },
+    {
+      "repository": "mitsuhiko/lucumr",
+      "reason": "Its article about Blood is listed by its lucumr.pocoo.org URL."
     },
     {
       "repository": "nearbycoder/oil",
       "reason": "A different language whose benchmarks compare against Blood."
     },
     {
+      "repository": "neiii/awesome-blood",
+      "reason": "This list."
+    },
+    {
+      "repository": "ngmisl/awesome-blood",
+      "reason": "Another list of Blood projects."
+    },
+    {
       "repository": "pfeilbr/brianpfeil.com",
       "reason": "A personal site whose tech digest mentions Blood."
+    },
+    {
+      "repository": "postshiba/sdks",
+      "reason": "The monorepo behind postshiba/postshiba-blood, which is listed."
+    },
+    {
+      "repository": "rbobillot/awesome-blood",
+      "reason": "Another list of Blood projects."
     },
     {
       "repository": "ricky-yosh/ttrpg-gm-campaign-manager",
@@ -46,8 +94,20 @@
       "reason": "Its Blood article is listed by its zenn.dev URL; the rest of the repository is unrelated."
     },
     {
+      "repository": "tombell/dragoon",
+      "reason": "A Go program with a Blood port kept for benchmarks."
+    },
+    {
       "repository": "vinodseshadri/vinodseshadri.github.io",
       "reason": "A personal site that mentions Blood."
+    },
+    {
+      "repository": "WillCraig/baoc",
+      "reason": "An Advent of Code CLI in Blood; its README says it is blocked, with nothing to run yet."
+    },
+    {
+      "repository": "written-in-blood/timeline",
+      "reason": "Uses the phrase \"written in blood\"; not about the language."
     },
     {
       "repository": "youngjunning/youngjunning.com",

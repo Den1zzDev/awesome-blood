@@ -1,12 +1,14 @@
 //! Reports GitHub repositories that use or mention Blood but are neither listed nor ignored.
 //!
-//! Blood has no package manifest to search for yet, so discovery combines several signals: `.blood`
-//! source files, mentions of the Blood repository or site, and repository topics. Each signal is
-//! one entry in SIGNALS; add the manifest there once the compiler ships one.
+//! Every Blood package has a `package.blood` manifest, which is the strongest signal. Repository
+//! topics and descriptions, loose `.blood` source and mentions of Blood catch the rest. Each signal
+//! is one entry in SIGNALS, strongest first. GitHub throttles code search heavily, so a signal that
+//! fails is reported and skipped instead of discarding what the others found.
 
 use crate::github::{self, GitHub, Repository};
 use crate::{read_json, token};
-use anyhow::{Context, Result};
+use anyhow::{ensure, Context, Result};
+use rayon::prelude::*;
 use serde::Deserialize;
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -17,8 +19,8 @@ use std::thread::sleep;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 enum Search {
-    /// Code search: each matching file is reported.
-    Code(&'static str),
+    /// Code search, up to a number of result pages: each matching file is reported.
+    Code(&'static str, usize),
     /// Repository search: the repository itself matched.
     Repositories(&'static str),
 }
@@ -26,16 +28,28 @@ enum Search {
 struct Signal {
     /// How the report describes a match.
     label: &'static str,
+    /// Whether a match means the repository uses Blood, rather than only mentioning it.
+    uses_blood: bool,
     search: Search,
 }
 
 const SIGNALS: &[Signal] = &[
+    Signal { label: "Blood package", uses_blood: true, search: Search::Code("filename:package.blood -repo:anomalyco/blood", MAX_PAGES) },
+    Signal { label: "topic `blood-lang`", uses_blood: true, search: Search::Repositories("topic:blood-lang") },
+    Signal { label: "topic `bloodlang`", uses_blood: true, search: Search::Repositories("topic:bloodlang") },
+    Signal { label: "topic `blood-language`", uses_blood: true, search: Search::Repositories("topic:blood-language") },
+    // Blood was announced on 2026-12-12; the date leaves out older uses of the phrase.
+    Signal {
+        label: "described as written in Blood",
+        uses_blood: true,
+        search: Search::Repositories("\"written in blood\" in:description created:>=2026-12-12"),
+    },
+    // The broad searches leave out Anomaly's own repositories, whose thousands of matches would
+    // use up the rate limit; the manifest search still finds those.
     // `.blood` is also used by Doom mods and other data files; requiring `fn` leaves Blood source.
-    Signal { label: "Blood source", search: Search::Code("fn extension:blood") },
-    Signal { label: "mentions `anomalyco/blood`", search: Search::Code("\"anomalyco/blood\"") },
-    Signal { label: "mentions `blood-lang.org`", search: Search::Code("\"blood-lang.org\"") },
-    Signal { label: "topic `blood-lang`", search: Search::Repositories("topic:blood-lang") },
-    Signal { label: "topic `blood-language`", search: Search::Repositories("topic:blood-language") },
+    Signal { label: "Blood source", uses_blood: true, search: Search::Code("fn extension:blood -user:anomalyco -repo:jkindrix/blood", 3) },
+    Signal { label: "mentions `anomalyco/blood`", uses_blood: false, search: Search::Code("\"anomalyco/blood\" -user:anomalyco", 3) },
+    Signal { label: "mentions `blood-lang.org`", uses_blood: false, search: Search::Code("\"blood-lang.org\" -user:anomalyco", 3) },
 ];
 
 /// Repositories that are part of Blood itself, never candidates.
@@ -43,23 +57,19 @@ const UPSTREAM: &[&str] = &["anomalyco/blood"];
 const PAGE_SIZE: usize = 100;
 /// The search API returns at most 1,000 results per query.
 const MAX_PAGES: usize = 10;
-const MAX_RESULTS: u64 = (PAGE_SIZE * MAX_PAGES) as u64;
 /// Code search allows 10 requests a minute.
 const CODE_DELAY: Duration = Duration::from_secs(7);
 /// Repository search allows 30.
 const REPOSITORY_DELAY: Duration = Duration::from_secs(3);
-/// Code search rejects longer queries.
-const MAX_QUERY: usize = 256;
-/// When a query has more results than the API pages through, the repositories on its first page
-/// are excluded with `-repo:` and the query runs again, so one large repository can't hide the
-/// rest. This bounds how often that happens.
-const MAX_ROUNDS: usize = 10;
 /// The workflow token is sometimes throttled even on its first request, so wait out rate limits
 /// instead of failing the run.
 const SEARCH_ATTEMPTS: u32 = 5;
 const MAX_WAIT_SECONDS: f64 = 120.0;
 /// Matched files listed per repository and signal before the rest are counted.
-const FILES_SHOWN: usize = 3;
+const FILES_SHOWN: usize = 2;
+/// Repositories listed per section; GitHub rejects issue bodies over 65,536 characters.
+const USING_SHOWN: usize = 60;
+const MENTIONING_SHOWN: usize = 25;
 
 #[derive(Deserialize)]
 struct SearchPage<T> {
@@ -116,7 +126,9 @@ fn rate_limit_wait(error: &anyhow::Error, attempt: u32) -> Option<f64> {
         let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_secs_f64();
         Some((header("X-RateLimit-Reset")? - now + 1.0).max(1.0))
     };
-    Some(header("Retry-After").or_else(reset).unwrap_or(15.0 * 2f64.powi(attempt as i32)).min(MAX_WAIT_SECONDS))
+    // GitHub often asks for a second or two while the limit still holds, so back off regardless.
+    let backoff = 10.0 * 2f64.powi(attempt as i32);
+    Some(header("Retry-After").or_else(reset).unwrap_or(backoff).max(backoff).min(MAX_WAIT_SECONDS))
 }
 
 fn search_page<T: serde::de::DeserializeOwned>(github: &GitHub, pacer: &Pacer, kind: &str, query: &str, page: usize) -> Result<SearchPage<T>> {
@@ -140,67 +152,57 @@ fn search_page<T: serde::de::DeserializeOwned>(github: &GitHub, pacer: &Pacer, k
     }
 }
 
-/// Every page of one query, up to the API's limit.
-fn all_pages<T: serde::de::DeserializeOwned>(github: &GitHub, pacer: &Pacer, kind: &str, query: &str, first: SearchPage<T>) -> Result<Vec<T>> {
-    let mut items = first.items;
-    let mut last = items.len() < PAGE_SIZE;
-    for page in 2..=MAX_PAGES {
+/// The first `pages` pages of one query.
+fn search_all<T: serde::de::DeserializeOwned>(github: &GitHub, pacer: &Pacer, kind: &str, query: &str, pages: usize) -> Result<Vec<T>> {
+    let mut items = vec![];
+    for page in 1..=pages {
+        let next = search_page::<T>(github, pacer, kind, query, page)?;
+        let last = next.items.len() < PAGE_SIZE;
+        items.extend(next.items);
         if last {
             break;
         }
-        let next = search_page::<T>(github, pacer, kind, query, page)?.items;
-        last = next.len() < PAGE_SIZE;
-        items.extend(next);
+        if page == pages && next.total_count > (pages * PAGE_SIZE) as u64 {
+            eprintln!("warning: read {} of {} results for `{query}`; some repositories may be missed.", pages * PAGE_SIZE, next.total_count);
+        }
     }
     Ok(items)
 }
 
-fn excluding(query: &str, repositories: &BTreeSet<String>) -> String {
-    std::iter::once(query.to_string()).chain(repositories.iter().map(|r| format!("-repo:{r}"))).collect::<Vec<_>>().join(" ")
-}
-
-fn search_code(github: &GitHub, pacer: &Pacer, query: &str) -> Result<Vec<CodeHit>> {
-    let mut hits = vec![];
-    let mut excluded = BTreeSet::new();
-    for round in 1..=MAX_ROUNDS {
-        let full = excluding(query, &excluded);
-        let first = search_page::<CodeHit>(github, pacer, "code", &full, 1)?;
-        let mut next = excluded.clone();
-        next.extend(first.items.iter().map(|h| h.repository.full_name.clone()));
-        let more = first.total_count > MAX_RESULTS;
-        if !more || round == MAX_ROUNDS || excluding(query, &next).len() > MAX_QUERY {
-            if more {
-                eprintln!("warning: `{query}` has more than {MAX_RESULTS} results; some repositories may be missed.");
+fn search_signal(github: &GitHub, pacer: &Pacer, signal: &Signal, found: &mut Found) -> Result<()> {
+    match signal.search {
+        Search::Code(query, pages) => {
+            for hit in search_all::<CodeHit>(github, pacer, "code", query, pages)? {
+                // `filename:` also matches longer names, such as `ass.package.blood.json`.
+                if query.starts_with("filename:package.blood") && hit.path.rsplit('/').next() != Some("package.blood") {
+                    continue;
+                }
+                let matches = found.entry(hit.repository.full_name).or_default().entry(signal.label).or_default();
+                matches.files.insert((hit.path, hit.html_url));
             }
-            hits.extend(all_pages(github, pacer, "code", &full, first)?);
-            break;
         }
-        hits.extend(first.items);
-        excluded = next;
+        Search::Repositories(query) => {
+            for repo in search_all::<Repository>(github, pacer, "repositories", query, MAX_PAGES)? {
+                found.entry(repo.full_name).or_default().entry(signal.label).or_default();
+            }
+        }
     }
-    Ok(hits)
+    Ok(())
 }
 
-fn search(github: &GitHub) -> Result<Found> {
+/// Everything the signals found, and the labels of those that failed.
+fn search(github: &GitHub) -> (Found, Vec<&'static str>) {
     let pacer = Pacer { last: Cell::new(None) };
     let mut found = Found::new();
+    let mut failed = vec![];
     for signal in SIGNALS {
-        match signal.search {
-            Search::Code(query) => {
-                for hit in search_code(github, &pacer, query).with_context(|| format!("code search `{query}`"))? {
-                    let matches = found.entry(hit.repository.full_name).or_default().entry(signal.label).or_default();
-                    matches.files.insert((hit.path, hit.html_url));
-                }
-            }
-            Search::Repositories(query) => {
-                let first = search_page::<Repository>(github, &pacer, "repositories", query, 1).with_context(|| format!("repository search `{query}`"))?;
-                for repo in all_pages(github, &pacer, "repositories", query, first)? {
-                    found.entry(repo.full_name).or_default().entry(signal.label).or_default();
-                }
-            }
+        if let Err(error) = search_signal(github, &pacer, signal, &mut found) {
+            // Shown as an annotation on the workflow run.
+            eprintln!("::warning::Search failed for {}: {error:#}", signal.label);
+            failed.push(signal.label);
         }
     }
-    Ok(found)
+    (found, failed)
 }
 
 fn known_repositories() -> Result<HashSet<String>> {
@@ -247,17 +249,41 @@ fn describe(signals: &BTreeMap<&'static str, Matches>) -> String {
     parts.join("<br>")
 }
 
-fn render(found: &[(Repository, &BTreeMap<&'static str, Matches>)]) -> String {
-    let mut report = String::from(
-        "Repositories that use or mention Blood but are in neither `projects.json` nor `ignored.json`. Updated weekly by `.github/workflows/discover.yml`.\n\n\
-         For each one, add it to `projects.json` or record why it is left out in `ignored.json`; either way it stops appearing here.\n\n\
-         | Repository | Stars | Last push | Description | Matched |\n\
-         | --- | ---: | --- | --- | --- |\n",
-    );
-    for (repo, signals) in found {
+type Candidate<'a> = (Repository, &'a BTreeMap<&'static str, Matches>);
+
+fn table(report: &mut String, candidates: &[&Candidate], shown: usize) {
+    *report += "| Repository | Stars | Last push | Description | Matched |\n| --- | ---: | --- | --- | --- |\n";
+    for (repo, signals) in candidates.iter().take(shown) {
         let pushed = repo.pushed_at.as_deref().map_or("", |p| &p[..p.len().min(10)]);
         let description = escape_cell(repo.description.as_deref().unwrap_or(""));
-        report += &format!("| [{}]({}) | {} | {pushed} | {description} | {} |\n", repo.full_name, repo.html_url, repo.stargazers_count, describe(signals));
+        *report += &format!("| [{}]({}) | {} | {pushed} | {description} | {} |\n", repo.full_name, repo.html_url, repo.stargazers_count, describe(signals));
+    }
+    if candidates.len() > shown {
+        *report += &format!("\n{} more not shown.\n", candidates.len() - shown);
+    }
+}
+
+fn uses_blood(signals: &BTreeMap<&'static str, Matches>) -> bool {
+    SIGNALS.iter().any(|s| s.uses_blood && signals.contains_key(s.label))
+}
+
+fn render(found: &[Candidate], failed: &[&str]) -> String {
+    let mut report = String::from(
+        "Repositories that use or mention Blood but are in neither `projects.json` nor `ignored.json`. Updated daily by `.github/workflows/discover.yml`.\n\n\
+         For each one, add it to `projects.json` or record why it is left out in `ignored.json`; either way it stops appearing here.\n",
+    );
+    if !failed.is_empty() {
+        report += &format!("\n> [!WARNING]\n> This report is incomplete. These searches failed: {}.\n", failed.join(", "));
+    }
+    let (using, mentioning): (Vec<&Candidate>, Vec<&Candidate>) = found.iter().partition(|(_, signals)| uses_blood(signals));
+    if !using.is_empty() {
+        report += &format!("\n## Uses Blood ({})\n\n", using.len());
+        table(&mut report, &using, USING_SHOWN);
+    }
+    if !mentioning.is_empty() {
+        report += &format!("\n<details>\n<summary>Only mentions Blood ({})</summary>\n\n", mentioning.len());
+        table(&mut report, &mentioning, MENTIONING_SHOWN);
+        report += "\n</details>\n";
     }
     report
 }
@@ -269,13 +295,14 @@ pub fn run(output: Option<PathBuf>) -> Result<ExitCode> {
     };
     let github = GitHub::new(Some(token));
     let known = known_repositories()?;
-    let searched = search(&github)?;
+    let (searched, failed) = search(&github);
+    // An empty report closes the discovery issue, so never write one from failed searches.
+    ensure!(failed.is_empty() || !searched.is_empty(), "no search returned results");
+    let unknown: Vec<_> = searched.iter().filter(|(name, _)| !known.contains(&name.to_lowercase())).collect();
+    let fetched: Vec<_> = unknown.into_par_iter().map(|(name, signals)| (name, signals, github.repository(name))).collect();
     let mut found = vec![];
-    for (name, signals) in &searched {
-        if known.contains(&name.to_lowercase()) {
-            continue;
-        }
-        let repo = match github.repository(name) {
+    for (name, signals, result) in fetched {
+        let repo = match result {
             Ok(repo) => repo,
             Err(error) => {
                 eprintln!("warning: skipping {name}: {error}");
@@ -289,7 +316,8 @@ pub fn run(output: Option<PathBuf>) -> Result<ExitCode> {
     }
     found.sort_by_key(|(repo, _)| (std::cmp::Reverse(repo.stargazers_count), repo.full_name.to_lowercase()));
 
-    let report = render(&found);
+    ensure!(failed.is_empty() || !found.is_empty(), "some searches failed and the rest found nothing new");
+    let report = render(&found, &failed);
     match &output {
         Some(path) => std::fs::write(path, report).with_context(|| format!("writing {}", path.display()))?,
         None => print!("{report}"),

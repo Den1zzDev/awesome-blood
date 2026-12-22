@@ -37,11 +37,246 @@
       "description": "A streaming jq with bindings, reduce and foreach, update operators, formatters and a pure-Blood regex engine, built for NDJSON."
     },
     {
+      "name": "bless",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/hyein-cbio/bless",
+      "description": "A terminal pager for fast navigation of large text and BGZF-compressed files."
+    },
+    {
+      "name": "Bloodground",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/praveenperera/bloodground",
+      "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
+    },
+    {
+      "name": "envbro",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/nicolasLuduena/envbro",
+      "description": "An encrypted local vault for development keys that you and your coding agents can look up or inject into commands."
+    },
+    {
       "name": "muninn-vault-lint",
       "category": "Programs",
       "subcategory": "Command Line",
       "url": "https://github.com/raythurman2386/muninn-vault-lint",
       "description": "Read-only Markdown vault linter in pure Blood: broken wikilinks, missing heading and block fragments, duplicate titles, JSON reports and Muninn-compatible --list-links."
+    },
+    {
+      "name": "blood-jmeter",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/QAInsights/blood-jmeter-poc",
+      "description": "A proof-of-concept load-test runner that takes Apache JMeter .jmx plans and writes .jtl results."
+    },
+    {
+      "name": "bpack",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/anomalyco/bpack",
+      "description": "Builds Linux OCI images from Dockerfiles without Docker, BuildKit or a daemon."
+    },
+    {
+      "name": "Casket",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/anomalyco/casket",
+      "description": "A library and executable that runs a build in a fresh native workspace on Linux, macOS and Windows."
+    },
+    {
+      "name": "Etch",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/OneNoted/blood-etch",
+      "description": "A workshop for two-layer printed circuit boards, with routing, clearance checks and KiCad exchange."
+    },
+    {
+      "name": "ichor",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/terror/ichor",
+      "description": "A JavaScript engine in pure Blood."
+    },
+    {
+      "name": "Thermite",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/anomalyco/thermite",
+      "description": "Anomaly's infrastructure as code for agents: describe it in JavaScript or TypeScript, preview changes and resume interrupted deploys."
+    },
+    {
+      "name": "Thorn",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/anomalyco/thorn",
+      "description": "Anomaly's package manager and build system for command-line tools, with JavaScript recipes and immutable installs."
+    },
+    {
+      "name": "Crypt",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/anomalyco/crypt",
+      "description": "Anomaly's local-first email client for the desktop and browser, with an MCP server."
+    },
+    {
+      "name": "Folio",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/OneNoted/blood-folio",
+      "description": "An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS."
+    },
+    {
+      "name": "Napkin",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/inxilpro/napkin",
+      "description": "A notepad calculator for macOS in the spirit of Soulver and Numi: type maths in plain words and see answers as you go."
+    },
+    {
+      "name": "PipeDown",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/saeedvaziry/pipedown",
+      "description": "A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app."
+    },
+    {
+      "name": "Vixen",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/adonm/vixen",
+      "description": "An experimental web browser for reading, with its own HTML, CSS and JavaScript engines."
+    },
+    {
+      "name": "Blotion",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/OxFrancesco/blotion",
+      "description": "An unofficial, early port of Remotion's core idea: make videos with code, with no browser or GPU."
+    },
+    {
+      "name": "Groove",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/OneNoted/blood-groove",
+      "description": "A lossless audio workstation that encodes and decodes FLAC and edits recordings down to individual samples."
+    },
+    {
+      "name": "Rebound",
+      "category": "Programs",
+      "subcategory": "Media",
+      "url": "https://github.com/kkondaurov/rebound",
+      "description": "A kinetic string synthesizer in the browser, with matching Blood and Rust engines you can compare side by side."
+    },
+    {
+      "name": "bloodbender",
+      "category": "Programs",
+      "subcategory": "Games",
+      "url": "https://github.com/luiscleto/bloodbender",
+      "description": "Minesweeper with a no-guess assist, interface included. Playable in the browser at cleto.dev/bloodbender."
+    },
+    {
+      "name": "Bonk",
+      "category": "Programs",
+      "subcategory": "Games",
+      "url": "https://github.com/OneNoted/blood-bonk",
+      "description": "A multiplayer incremental game about bonking a drop of blood, compiled to WebAssembly and playable at blood.notes.supply."
+    },
+    {
+      "name": "Marrow",
+      "category": "Programs",
+      "subcategory": "Games",
+      "url": "https://github.com/Hona/marrow",
+      "description": "A standalone Minecraft mod loader that attaches to unmodified vanilla Minecraft, with sandboxed mods and no Forge or Fabric."
+    },
+    {
+      "name": "First Blood",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/southpolesteve/first-blood",
+      "description": "A small example of Blood compiled to WebAssembly and running on Cloudflare Workers, with a live demo."
+    },
+    {
+      "name": "Fulcrum",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/OneNoted/blood-fulcrum",
+      "description": "A 2D rigid body physics engine and interactive mechanics workshop that runs offline in the browser."
+    },
+    {
+      "name": "mandelblood",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/fbehrens/mandelblood",
+      "description": "A deep-zoom Mandelbrot explorer with arbitrary-precision maths in a 19 KB WebAssembly module, live at mandelblood.aufb.de."
+    },
+    {
+      "name": "php-blood",
+      "category": "Programs",
+      "subcategory": "Demos & Examples",
+      "url": "https://github.com/artisan-build/php-blood",
+      "description": "An experiment in reproducing PHP 8.5's value model and shared references, able to run a small subset of PHP."
+    },
+    {
+      "name": "Bento for Blood",
+      "category": "Libraries",
+      "url": "https://github.com/bentonow/bento-blood",
+      "description": "An experimental SDK for the Bento email API: send mail, manage subscribers and track events."
+    },
+    {
+      "name": "bgpu",
+      "category": "Libraries",
+      "url": "https://github.com/Joseluk/bgpu",
+      "description": "An early port of wgpu to pure Blood. It translates WGSL to IR but can't draw yet."
+    },
+    {
+      "name": "Blood packages",
+      "category": "Libraries",
+      "url": "https://github.com/anomalyco/blood/tree/HEAD/pkg",
+      "description": "The official package index: more than 90 libraries for UI, SQL, HTTP, data formats, compression, text, graphics and more."
+    },
+    {
+      "name": "blood-kernels",
+      "category": "Libraries",
+      "url": "https://github.com/atbender/blood-kernels",
+      "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
+    },
+    {
+      "name": "blood-metal",
+      "category": "Libraries",
+      "url": "https://github.com/0xZKnw/blood-metal",
+      "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+    },
+    {
+      "name": "gdblood",
+      "category": "Libraries",
+      "url": "https://github.com/Den1zzDev/gdblood",
+      "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+    },
+    {
+      "name": "PostShiba for Blood",
+      "category": "Libraries",
+      "url": "https://github.com/postshiba/postshiba-blood",
+      "description": "An experimental client for the PostShiba email API, with stubs for testing sends offline."
+    },
+    {
+      "name": "temporal-blood",
+      "category": "Libraries",
+      "url": "https://github.com/jmeyers35/temporal-blood",
+      "description": "An experimental Temporal SDK: write workflows in Blood and connect directly over gRPC."
+    },
+    {
+      "name": "uap-blood",
+      "category": "Libraries",
+      "url": "https://github.com/Siemko/uap-blood",
+      "description": "Browser, operating system and device detection from user agent strings, ported from uap-go."
+    },
+    {
+      "name": "Violet Blood",
+      "category": "Libraries",
+      "url": "https://github.com/third774/violet-blood",
+      "description": "An experimental SDK for writing small native VioletOS apps and games."
     },
     {
       "name": "wikilink",
@@ -56,10 +291,40 @@
       "description": "Homebrew formulae for each Blood tool, plus blood-tools to install all five at once: brew install anomalyco/tap/blood-tools."
     },
     {
+      "name": "blood-flake",
+      "category": "Tooling",
+      "url": "https://github.com/itsethandev/blood-flake",
+      "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
+    },
+    {
+      "name": "Editor support",
+      "category": "Tooling",
+      "url": "https://github.com/anomalyco/blood/tree/HEAD/editors",
+      "description": "Official syntax support for Zed, Neovim and VS Code, from the Blood repository."
+    },
+    {
       "name": "ERipGrep",
       "category": "Tooling",
       "url": "https://github.com/RoiSoleil/eripgrep",
       "description": "Eclipse search view backed by ripgrep or bgrep, with multiline and regex search, replace with preview and file filters. Auto mode prefers bgrep."
+    },
+    {
+      "name": "Transfusion",
+      "category": "Tooling",
+      "url": "https://github.com/AfkaraLP/transfusion",
+      "description": "An unofficial Blood interpreter, native linker and WebAssembly compiler written in Rust."
+    },
+    {
+      "name": "tree-sitter-blood",
+      "category": "Tooling",
+      "url": "https://github.com/anomalyco/tree-sitter-blood",
+      "description": "The official Tree-sitter grammar, with the generated parser."
+    },
+    {
+      "name": "A Language For Nobody",
+      "category": "Articles",
+      "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+      "description": "Armin Ronacher on the languages now being built with and for coding agents, with Blood as a leading example."
     },
     {
       "name": "Blood (bgrep) vs Kizu",
@@ -69,16 +334,46 @@
       "description": "A Japanese walkthrough of Blood and bgrep that compares their design and measured performance with the author's own self-hosted language, Kizu."
     },
     {
+      "name": "Blood on Hacker News",
+      "category": "Articles",
+      "url": "https://news.ycombinator.com/item?id=51013015",
+      "description": "The Hacker News discussion of Blood's open-source release."
+    },
+    {
       "name": "Blood",
       "category": "Resources",
       "url": "https://github.com/anomalyco/blood",
-      "description": "The official repository and issue tracker. The compiler and standard library are published here when Blood is open-sourced."
+      "description": "The official repository: the self-hosting compiler, standard library, first-party packages and apps, and the issue tracker."
+    },
+    {
+      "name": "Blood benchmarks",
+      "category": "Resources",
+      "url": "https://github.com/anomalyco/blood-benchmarks",
+      "description": "Anomaly's reproducible benchmarks against Rust, C, C++, Go, Zig and Rattle, including the losses."
+    },
+    {
+      "name": "Blood examples",
+      "category": "Resources",
+      "url": "https://github.com/anomalyco/blood/tree/HEAD/examples",
+      "description": "Official starter programs, smallest first, plus larger standalone examples."
+    },
+    {
+      "name": "Blood guide",
+      "category": "Resources",
+      "url": "https://github.com/anomalyco/blood/tree/HEAD/docs/guide",
+      "description": "The official guide to the language, effects, ownership, concurrency, testing, packages and performance."
+    },
+    {
+      "name": "Blood skill",
+      "category": "Resources",
+      "url": "https://github.com/anomalyco/blood/tree/HEAD/skills/blood",
+      "description": "Official instructions and checked examples that teach coding agents to write Blood."
     },
     {
       "name": "blood-lang.org",
       "category": "Resources",
       "url": "https://blood-lang.org/",
-      "description": "The Blood website: language overview, the five tools with their benchmarks and installers, and docs as they land."
+      "description": "The Blood website: language overview, checked examples, and Blood's command-line tools with their benchmarks and installers."
     },
     {
       "name": "Changelog",

@@ -68,6 +68,11 @@ impl Project {
         self.url == BLOOD_URL || self.inside_blood_repository() || self.site_page().is_some()
     }
 
+    /// Made by someone other than Anomaly, which also publishes apps outside the Blood repository.
+    fn community(&self) -> bool {
+        !self.official() && github::target(&self.url).is_none_or(|t| t.owner() != "anomalyco")
+    }
+
     /// A path inside the Blood repository, which shares the repository's stars.
     fn inside_blood_repository(&self) -> bool {
         self.url.starts_with(&format!("{BLOOD_URL}/"))
@@ -381,11 +386,15 @@ fn render_catalog(cards: &[Card]) -> String {
     }
 
     let mut featured: Vec<&Card> =
-        cards.iter().filter(|c| c.project.category == FEATURED_CATEGORY && !c.project.official() && c.meta.stars.is_some()).collect();
+        cards.iter().filter(|c| c.project.category == FEATURED_CATEGORY && c.project.community() && c.meta.stars.is_some()).collect();
     featured.sort_by_key(|c| Reverse(c.meta.stars.unwrap_or(0)));
     featured.truncate(FEATURED);
 
-    let mut sections = vec![];
+    let contents: Vec<String> = catalog
+        .iter()
+        .map(|(category, subcategories)| format!("[{category}](#{}) ({})", anchor(category), subcategories.values().map(Vec::len).sum::<usize>()))
+        .collect();
+    let mut sections = vec![contents.join(" · ")];
     if !featured.is_empty() {
         sections.extend(["## Featured".to_string(), grid(&featured, 96)]);
     }

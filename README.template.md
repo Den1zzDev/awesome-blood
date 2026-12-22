@@ -2,13 +2,13 @@
 
 <img src="assets/blood-mark.svg" alt="Blood" width="96">
 
-# awesome-blood
+# Awesome Blood [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A curated list of programs, libraries, tools and writing for [Blood](https://github.com/anomalyco/blood), a safe systems programming language from [Anomaly](https://anoma.ly) with zero `unsafe`, typed effects and capabilities, value semantics with no garbage collector, and an incremental, self-hosting compiler.
+A curated list of apps, libraries, tools, games and articles for the [Blood programming language](https://github.com/anomalyco/blood), a memory-safe systems language from [Anomaly](https://anoma.ly) that compiles to native code and WebAssembly.
 
-[Repository](https://github.com/anomalyco/blood) · [Website](https://blood-lang.org) · [Changelog](https://blood-lang.org/changelog) · [llms.txt](https://blood-lang.org/llms.txt)
+[Get started](https://github.com/anomalyco/blood#get-started) · [Guide](https://github.com/anomalyco/blood/tree/HEAD/docs/guide) · [Packages](https://github.com/anomalyco/blood/tree/HEAD/pkg) · [Website](https://blood-lang.org) · [Add your project](#contributing)
 
-<sub>The compiler and standard library aren't public yet. Until they are, Blood's own tools ship as binaries.</sub>
+<sub>Blood is open source and in early pre-alpha. Expect projects here to be experimental and to break between compiler releases.</sub>
 
 </div>
 
@@ -19,7 +19,7 @@ A curated list of programs, libraries, tools and writing for [Blood](https://git
 
 To add a project, edit [`projects.json`](projects.json) and open a pull request. `README.md` is generated.
 
-Weekly discovery searches GitHub for `.blood` source, mentions of Blood and the `blood-lang` topic, and lists anything new in a [New Blood projects](https://github.com/neiii/awesome-blood/issues?q=is%3Aissue+is%3Aopen+label%3Anew-projects) issue. Tagging your repository with the `blood-lang` topic is the surest way to be found.
+Daily discovery searches GitHub for `package.blood` files, the `blood-lang` topic and mentions of Blood, and lists anything new in a [New Blood projects](https://github.com/neiii/awesome-blood/issues?q=is%3Aissue+is%3Aopen+label%3Anew-projects) issue. Tagging your repository with the `blood-lang` topic is the surest way to be found, here and in GitHub search.
 
 ## License
 
