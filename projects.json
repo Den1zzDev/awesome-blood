@@ -436,6 +436,12 @@
       "description": "Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base with parallel batch encoding and vocabulary training."
     },
     {
+      "name": "bson.blood",
+      "category": "Libraries",
+      "url": "https://github.com/infinitytmbots/bson.blood",
+      "description": "MongoDB's BSON and Extended JSON, with mapping to your own structs and strict limits for untrusted input."
+    },
+    {
       "name": "gdblood",
       "category": "Libraries",
       "url": "https://github.com/Den1zzDev/gdblood",
