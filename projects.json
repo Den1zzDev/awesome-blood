@@ -460,6 +460,12 @@
       "description": "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
     },
     {
+      "name": "mongo.blood",
+      "category": "Libraries",
+      "url": "https://github.com/infinitytmbots/mongo.blood",
+      "description": "An early MongoDB client in pure Blood, with transactions, change streams, connection pooling and replica set failover."
+    },
+    {
       "name": "parla",
       "category": "Libraries",
       "url": "https://github.com/parlajs/parla-blood",
