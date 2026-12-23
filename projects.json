@@ -448,6 +448,12 @@
       "description": "Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with f32 FMA and i8x16 sdot SQ8 quantization, flat arenas, and binary serialization."
     },
     {
+      "name": "humanize",
+      "category": "Libraries",
+      "url": "https://github.com/infinitytmbots/humanize.blood",
+      "description": "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
+    },
+    {
       "name": "PostShiba for Blood",
       "category": "Libraries",
       "url": "https://github.com/postshiba/postshiba-blood",
