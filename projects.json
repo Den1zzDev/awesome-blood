@@ -219,6 +219,13 @@
       "description": "An offline spreadsheet with a browser editor and command line that exchanges live formulas with XLSX and ODS."
     },
     {
+      "name": "homelab-services-blood",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/turdutra/homelab-services-blood",
+      "description": "Three small homelab services ported from Python: a CalDAV bridge and an update manager for Homarr dashboards, and Immich album sync by face."
+    },
+    {
       "name": "Napkin",
       "category": "Programs",
       "subcategory": "Productivity",
