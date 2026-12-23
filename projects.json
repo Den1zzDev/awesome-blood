@@ -114,6 +114,13 @@
       "description": "A single-binary local codebase context engine and stdio MCP server for AI coding agents with embedded SQLite/FTS5 indexing, zero unsafe, and zero FFI."
     },
     {
+      "name": "BLADE",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/ryuzcorp/blade",
+      "description": "A proof-of-concept Durable Objects runtime that runs JavaScript and TypeScript apps in PsychoScript, on one machine or on several sharing an S3 bucket."
+    },
+    {
       "name": "blood-jmeter",
       "category": "Programs",
       "subcategory": "Developer Tools",
