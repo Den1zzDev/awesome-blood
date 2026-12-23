@@ -394,6 +394,12 @@
       "description": "A scripting language with a bytecode compiler, stack machine and diagnostics."
     },
     {
+      "name": "Batatui",
+      "category": "Libraries",
+      "url": "https://github.com/orhun/batatui",
+      "description": "An experimental port of Ratatui for building terminal user interfaces, with widget examples and demo apps."
+    },
+    {
       "name": "Bento for Blood",
       "category": "Libraries",
       "url": "https://github.com/bentonow/bento-blood",
