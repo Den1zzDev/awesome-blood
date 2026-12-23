@@ -460,6 +460,12 @@
       "description": "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
     },
     {
+      "name": "Inboxjot for Blood",
+      "category": "Libraries",
+      "url": "https://github.com/inboxjot/inboxjot-blood",
+      "description": "An experimental SDK for the Inboxjot email API: send mail, manage contacts and campaigns, read inboxes and verify webhooks."
+    },
+    {
       "name": "mongo.blood",
       "category": "Libraries",
       "url": "https://github.com/infinitytmbots/mongo.blood",
