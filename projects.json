@@ -51,6 +51,13 @@
       "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
     },
     {
+      "name": "btree",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/ishaan-jindal/btree",
+      "description": "A rewrite of GNU tree in pure Blood that prints directory trees with tree's flags, sorting and colour control."
+    },
+    {
       "name": "envbro",
       "category": "Programs",
       "subcategory": "Command Line",
