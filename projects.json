@@ -469,6 +469,12 @@
       "description": "A Nix flake for the Blood compiler and standard library on x86-64 Linux."
     },
     {
+      "name": "blood-repl",
+      "category": "Tooling",
+      "url": "https://github.com/MoviaQ/blood-repl",
+      "description": "An interactive REPL for Blood: evaluates expressions, lets and top-level items one line at a time through blood run."
+    },
+    {
       "name": "BloodC",
       "category": "Tooling",
       "url": "https://github.com/0xZKnw/bloodc",
