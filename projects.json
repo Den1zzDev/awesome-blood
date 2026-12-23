@@ -416,10 +416,22 @@
       "description": "An early pre-alpha Remote Desktop Protocol client library, with an example viewer. Its cryptography is unaudited."
     },
     {
+      "name": "bpe",
+      "category": "Libraries",
+      "url": "https://github.com/superintelligenceco/bpe",
+      "description": "Pure-Blood tiktoken-compatible BPE tokenizer supporting cl100k_base, o200k_base, and r50k_base with parallel batch encoding and vocabulary training."
+    },
+    {
       "name": "gdblood",
       "category": "Libraries",
       "url": "https://github.com/Den1zzDev/gdblood",
       "description": "Proof-of-concept GDExtension bindings that connect Blood to Godot 4.8."
+    },
+    {
+      "name": "hnsw",
+      "category": "Libraries",
+      "url": "https://github.com/superintelligenceco/hnsw",
+      "description": "Pure-Blood SIMD-accelerated HNSW approximate nearest-neighbor vector index with f32 FMA and i8x16 sdot SQ8 quantization, flat arenas, and binary serialization."
     },
     {
       "name": "PostShiba for Blood",
@@ -450,6 +462,12 @@
       "category": "Libraries",
       "url": "https://github.com/Siemko/uap-blood",
       "description": "Browser, operating system and device detection from user agent strings, ported from uap-go."
+    },
+    {
+      "name": "uuid",
+      "category": "Libraries",
+      "url": "https://github.com/superintelligenceco/uuid",
+      "description": "Zero-allocation RFC 9562 UUID (v4, v5, v7 with monotonic counter), ULID, and NanoID library with explicit Clock/Random capabilities."
     },
     {
       "name": "Violet Blood",
