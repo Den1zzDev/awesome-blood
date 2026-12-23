@@ -142,6 +142,13 @@
       "description": "A library and executable that runs a build in a fresh native workspace on Linux, macOS and Windows."
     },
     {
+      "name": "DuckBlood",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/adonm/duckblood",
+      "description": "A vectorized columnar SQL OLAP and geospatial engine in pure Blood with S3-FIFO object caching, Parquet/GeoParquet/Iceberg/Delta support, and Chargewire/Quack wire servers."
+    },
+    {
       "name": "Etch",
       "category": "Programs",
       "subcategory": "Developer Tools",
@@ -425,16 +432,130 @@
       "description": "The official package index: more than 90 libraries for UI, SQL, HTTP, data formats, compression, text, graphics and more."
     },
     {
+      "name": "blood-aws",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-aws",
+      "description": "Pure-Blood (caps: []) AWS SigV4 request signer and presigned URL generator, typed S3 request and XML codecs, S3 Tables ARN/REST helpers, and multi-cloud URI resolver."
+    },
+    {
+      "name": "blood-bm25",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-bm25",
+      "description": "Pure-Blood (caps: []) BM25 full-text search index with Roaring bitmap postings, positional phrase/slop, prefix/fuzzy queries, and Zstd segment persistence."
+    },
+    {
+      "name": "blood-chargewire",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-chargewire",
+      "description": "Pure-Blood Chargewire 1.0 HTTP/Arrow IPC SQL and ADBC server protocol library."
+    },
+    {
+      "name": "blood-css",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-css",
+      "description": "Pure-Blood (caps: []) CSS3 and Cascade Level 5 parser, selector matcher, and Bloom-filtered rule index."
+    },
+    {
+      "name": "blood-font-raster",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-font-raster",
+      "description": "Pure-Blood (caps: []) anti-aliased Bezier glyph rasterizer, glyph/shaped-run caches, and CSS FaceSet over blood-woff."
+    },
+    {
+      "name": "blood-geo",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-geo",
+      "description": "Pure-Blood (caps: []) geospatial geometry, WKB/WKT/GeoJSON, STR R-Tree, CRS/PROJ transforms, H3 indexing, and Mapbox Vector Tiles library."
+    },
+    {
+      "name": "blood-geoio",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-geoio",
+      "description": "Pure-Blood geospatial format I/O for GeoJSON, FlatGeobuf, GeoPackage, Shapefile, KML/GPX, GeoTIFF/COG, and GeoParquet metadata."
+    },
+    {
+      "name": "blood-hnsw",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-hnsw",
+      "description": "Pure-Blood (caps: []) f32x8 SIMD and SQ8 i8x16.sdot vector similarity kernels and flat-arena HNSW index with zero-allocation workspace search, parallel batch search, and Zstd persistence."
+    },
+    {
+      "name": "blood-html",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-html",
+      "description": "Pure-Blood (caps: []) WHATWG HTML5 tokenizer, tree builder, DOM arena (SVG/MathML, template, Declarative Shadow DOM), and jsoup-style text/tag extraction."
+    },
+    {
+      "name": "blood-inet",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-inet",
+      "description": "Pure-Blood (caps: []) IPv4 and IPv6 CIDR parsing, RFC 5952 formatting, containment, and subnet math library."
+    },
+    {
+      "name": "blood-js",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-js",
+      "description": "Embeddable pure-Blood (caps: []) ECMA-262 / ES2025 JavaScript bytecode VM with structured diagnostics, resource limits, cooperative abort, and async host-call suspend/resume."
+    },
+    {
       "name": "blood-kernels",
       "category": "Libraries",
       "url": "https://github.com/atbender/blood-kernels",
       "description": "Write NVIDIA GPU kernels in Blood, inspect their PTX and launch them through the CUDA driver API."
     },
     {
+      "name": "blood-layout",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-layout",
+      "description": "Pure-Blood (caps: []) CSS Block, IFC, Flexbox, Grid, Table, Float, and Positioned layout engine with pixel-grid rounding, per-node caching, CSS math sizing, and contain."
+    },
+    {
       "name": "blood-metal",
       "category": "Libraries",
       "url": "https://github.com/0xZKnw/blood-metal",
       "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+    },
+    {
+      "name": "blood-pmtiles",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-pmtiles",
+      "description": "Pure-Blood PMTiles v3 and MBTiles cloud-native map tile archive reader and writer."
+    },
+    {
+      "name": "blood-qr",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-qr",
+      "description": "Pure-Blood (caps: []) ISO/IEC 18004 QR code encoder and UTF-8 half-block terminal renderer."
+    },
+    {
+      "name": "blood-quack-wire",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-quack-wire",
+      "description": "Pure-Blood (caps: []) DuckDB Quack v3 binary wire protocol codec with zero dependencies."
+    },
+    {
+      "name": "blood-s3fifo",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-s3fifo",
+      "description": "Pure-Blood 16-shard S3-FIFO scan-resistant block cache, range coalescer, singleflight dedup, and ObjectStore VFS."
+    },
+    {
+      "name": "blood-wayland-shm",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-wayland-shm",
+      "description": "Header-free dlopen C23 Wayland SHM and CSD WindowHost with SIMD BGRA8 compositor and PNG encoder for Blood ui."
+    },
+    {
+      "name": "blood-woff",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-woff",
+      "description": "Pure-Blood (caps: []) WOFF 1.0 and WOFF 2.0 web font decoder to SFNT/OpenType."
+    },
+    {
+      "name": "blood-xlsx",
+      "category": "Libraries",
+      "url": "https://github.com/adonm/blood-xlsx",
+      "description": "Pure-Blood (caps: []) Excel .xlsx spreadsheet reader and writer."
     },
     {
       "name": "BloodRDP",
