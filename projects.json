@@ -100,6 +100,13 @@
       "description": "Builds, inspects and checks FAT disk images in regular files."
     },
     {
+      "name": "bctx",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/saadel/bctx",
+      "description": "A single-binary local codebase context engine and stdio MCP server for AI coding agents with embedded SQLite/FTS5 indexing, zero unsafe, and zero FFI."
+    },
+    {
       "name": "blood-jmeter",
       "category": "Programs",
       "subcategory": "Developer Tools",
