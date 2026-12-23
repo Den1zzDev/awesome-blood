@@ -454,6 +454,12 @@
       "description": "Formats and parses human-readable numbers, sizes and durations, and displays relative times."
     },
     {
+      "name": "parla",
+      "category": "Libraries",
+      "url": "https://github.com/parlajs/parla-blood",
+      "description": "Experimental typed i18n: a macro reads ICU or MessageFormat 2 messages at compile time, with plurals and number grouping for each locale."
+    },
+    {
       "name": "PostShiba for Blood",
       "category": "Libraries",
       "url": "https://github.com/postshiba/postshiba-blood",
