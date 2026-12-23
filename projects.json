@@ -100,6 +100,13 @@
       "description": "An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices."
     },
     {
+      "name": "Term1zz",
+      "category": "Programs",
+      "subcategory": "Command Line",
+      "url": "https://github.com/Den1zzDev/Term1zz",
+      "description": "A terminal environment manager and dotfile orchestrator for Linux and macOS, built with batatui and rice-safe symlink backups."
+    },
+    {
       "name": "Atoll",
       "category": "Programs",
       "subcategory": "Developer Tools",
@@ -119,6 +126,13 @@
       "subcategory": "Developer Tools",
       "url": "https://github.com/ryuzcorp/blade",
       "description": "A proof-of-concept Durable Objects runtime that runs JavaScript and TypeScript apps in PsychoScript, on one machine or on several sharing an S3 bucket."
+    },
+    {
+      "name": "bliggity",
+      "category": "Programs",
+      "subcategory": "Developer Tools",
+      "url": "https://github.com/Den1zzDev/bliggity",
+      "description": "An unofficial Blood fork and rewrite of ziggity, with in-process Git reads via bit and pure-Blood PR JSON parsing via bh."
     },
     {
       "name": "blood-jmeter",
@@ -273,6 +287,13 @@
       "subcategory": "Productivity",
       "url": "https://github.com/saeedvaziry/pipedown",
       "description": "A macOS app that mutes every microphone when you squeeze your AirPods stem, in any app."
+    },
+    {
+      "name": "qr.den1zz.dev",
+      "category": "Programs",
+      "subcategory": "Productivity",
+      "url": "https://github.com/Den1zzDev/qr.den1zz.dev",
+      "description": "A client-side QR code studio compiled to WebAssembly, with custom styling, contrast checks, PNG/SVG export, and offline PWA support."
     },
     {
       "name": "senn-waybar",
